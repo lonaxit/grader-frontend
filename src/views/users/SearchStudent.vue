@@ -29,6 +29,8 @@
               <th scope="col">First</th>
               <th scope="col">Othername</th>
               <th scope="col">Username</th>
+              <th scope="col">Admission Number</th>
+              <th scope="col">Shool ID</th>
               <th scope="col">Action</th>
             </tr>
           </thead>
