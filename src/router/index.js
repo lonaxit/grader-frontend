@@ -198,6 +198,11 @@ const routes = [
         component:() =>import('../views/users/AddAdmissionNumber.vue')
       },
       {
+        path: '/search-student/',
+        name:'search-student',
+        component:() =>import('../views/users/SearchStudent.vue')
+      },
+      {
         path: '/student-profile/:id',
         name:'student-profile',
         component:() =>import('../views/users/StudentProfile.vue')

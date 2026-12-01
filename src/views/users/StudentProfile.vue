@@ -12,7 +12,8 @@
     <p><span>Class Admitted: </span>{{user.studentprofile.class_name}}</p>
     <p><span>Session Admitted: </span>{{user.studentprofile.session_name}}</p>
     <p><span>Term Admitted: </span>{{user.studentprofile.term_name}}</p>
-    <p><span>Admission Number: </span>{{user.studentprofile.admission_number}}</p>
+    <p><span>Admission Number: </span>{{userprofile.admission_number || user.studentprofile.admission_number}}</p>
+    <p><span>Admission Number (String): </span>{{userprofile.admission_numberstring}}</p>
     <p><span><router-link :to="{name:'edit-account',params:{id:user.id}}">Edit User Account </router-link></span> | <span><router-link :to="{name:'edit-student-profile', params:{id:user.studentprofile.id}}">Edit User Profile </router-link></span></p>
     </div>
     <div v-else>
@@ -35,13 +36,14 @@ export default {
  },
 
  computed:{
-...mapGetters({user:'GET_USER'})
+  ...mapGetters({user:'GET_USER', userprofile:'GET_USER_PROFILE'})
  },
  methods:{
-...mapActions(['USER_DETAIL'])
+  ...mapActions(['USER_DETAIL','FETCH_USER_PROFILE'])
  },
  mounted(){
     this.USER_DETAIL(this.$route.params.id)
+    this.FETCH_USER_PROFILE(this.$route.params.id)
  }
 };
 </script>

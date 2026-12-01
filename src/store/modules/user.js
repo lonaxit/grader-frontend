@@ -10,6 +10,8 @@ export const user = {
     userdata: "",
     searchedStudent: [],
     unlinkedstudents: [],
+    userprofile: "",
+    searchedUsers: [],
   },
 
   mutations: {
@@ -33,6 +35,12 @@ export const user = {
     },
     SET_UNLINKED_STUDENTS(state, payload) {
       state.unlinkedstudents = payload;
+    },
+    SET_USER_PROFILE(state, payload) {
+      state.userprofile = payload;
+    },
+    SET_SEARCHED_USERS(state, payload) {
+      state.searchedUsers = payload;
     },
   },
 
@@ -90,6 +98,20 @@ export const user = {
       const payload = res.data.user ?? res.data;
       commit("SET_UNLINKED_STUDENTS", payload);
     },
+
+    // fetch student user profile by pk
+    async FETCH_USER_PROFILE({ commit }, id) {
+      const res = await axios.get("auth/v1/" + id + "/user-profile/");
+      commit("SET_USER_PROFILE", res.data);
+    },
+
+    // search user by name
+    async SEARCH_USER({ commit }, name) {
+      const res = await axios.get("api/v1/search-user/", {
+        params: { name },
+      });
+      commit("SET_SEARCHED_USERS", res.data);
+    },
   },
   getters: {
     GET_USER(state) {
@@ -125,6 +147,15 @@ export const user = {
     // new getter: unlinked students
     GET_UNLINKED_STUDENTS: (state) => {
       return state.unlinkedstudents?.users || []; // Access the users array
+    },
+
+    GET_USER_PROFILE(state) {
+      return state.userprofile;
+    },
+
+    // searched users by name
+    GET_SEARCHED_USERS(state) {
+      return state.searchedUsers;
     },
   },
 };

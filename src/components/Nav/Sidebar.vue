@@ -42,6 +42,7 @@
                              
 
                             <router-link to='/add-admission-number/' class="dropdown-item">Admission Number</router-link>
+                            <router-link to='/search-student/' class="dropdown-item">Search</router-link>
                            
                         </div>
                     </div>
