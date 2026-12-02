@@ -43,12 +43,6 @@
               <td>{{ student.admission_number }}</td>
               <td>{{ student.admission_numbertring }}</td>
               <td>
-                <router-link
-                  :to="'/student-profile/' + student.id"
-                  class="view-button"
-                >
-                  View
-                </router-link>
                 <button class="enroll-button" @click="openEnrollModal(student)">
                   Enroll
                 </button>
@@ -361,22 +355,7 @@ export default {
   transform: scale(0.95);
 }
 
-.view-button {
-  padding: 5px 10px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.view-button:hover {
-  background-color: #0056b3;
-}
-
 .enroll-button {
-  margin-left: 8px;
   padding: 5px 10px;
   background-color: #28a745;
   color: white;
